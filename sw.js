@@ -1,5 +1,5 @@
 // Offline support: keep a copy of the quiz and its fonts on the device.
-const CACHE = "yoga-revision-v12";
+const CACHE = "yoga-revision-v13";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -26,8 +26,8 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate" || (url.origin === location.origin && url.pathname.endsWith(".html"))) {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", copy)); return res; })
-        .catch(() => caches.match("./index.html"))
+        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
     );
     return;
   }
