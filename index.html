@@ -53,6 +53,10 @@ header.top p{color:var(--muted);max-width:60ch}
 .test{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--accent);color:var(--accent-ink);border:0}
 .test.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .test b{font-family:var(--display);font-size:1.2rem}
+.crib{display:flex;flex-direction:column;gap:4px;padding:16px;margin-bottom:12px;background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold);border-radius:12px;text-decoration:none}
+.crib b{font-family:var(--display);font-size:1.2rem}
+.crib span{font-size:.88rem;color:var(--muted)}
+.crib:hover{border-color:var(--accent)}
 .test span{font-size:.88rem;opacity:.85}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .topic{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
@@ -929,6 +933,7 @@ function home(){
     <h1>Yoga Theory Revision</h1>
     <p>${total} questions across ${TOPICS.length} topics, grouped by the sections of your exam guide. Pick a topic to read the key facts and practise, or take a mock test across the exam topics.</p>
   </header>
+  <a class="crib" id="sheet" href="sheet/"><b>Key terms crib sheet</b><span>Every key list on one A4 page, with a one-line meaning for each term. Print it or keep it open while you revise.</span></a>
   <div class="tests">
     <button class="test" id="full"><b>Exam-style mock test</b><span>30 questions like the real test: 20 multiple choice and similar, 5 “name them”, 5 scenarios</span></button>
     <button class="test alt" id="quick"><b>Quick mix</b><span>15 random questions from the exam topics</span></button>
