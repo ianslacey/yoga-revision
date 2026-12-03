@@ -907,7 +907,7 @@ const SECTIONS=[
  {name:"History",ids:["history","teachers"]},
  {name:"Pranayama & methodology",ids:["ujjayi","breathing","breathmove"]},
  {name:"Teaching & professional practice",ids:["structure","cues","consent","inclusion"]},
- {name:"Extra, not on the exam",extra:true,ids:["vayus","viveka","samskara","dukkha","samyama","gunas","bandhas","upanishads","koshas","nadis","chakras","sk-core","sk-extra"]}
+ {name:"Extra, probably not on the exam",extra:true,ids:["vayus","viveka","samskara","dukkha","samyama","gunas","bandhas","upanishads","koshas","nadis","chakras","sk-core","sk-extra"]}
 ];
 const EXAM=()=>SECTIONS.filter(s=>!s.extra).flatMap(s=>s.ids).map(id=>TOPICS.find(t=>t.id===id)).filter(Boolean);
 
