@@ -53,6 +53,7 @@ header.top p{color:var(--muted);max-width:60ch}
 .test{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--accent);color:var(--accent-ink);border:0}
 .test.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .test b{font-family:var(--display);font-size:1.2rem}
+.topic .def{font-size:.86rem;color:var(--muted);line-height:1.35}
 .crib{display:flex;flex-direction:column;gap:4px;padding:16px;margin-bottom:12px;background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold);border-radius:12px;text-decoration:none}
 .crib b{font-family:var(--display);font-size:1.2rem}
 .crib span{font-size:.88rem;color:var(--muted)}
@@ -140,7 +141,7 @@ const sc=(q,p,a,need)=>({t:"sc",q,p,a,need});
 const C=(c,q)=>(q.c=c,q);
 const CHAKRA_IMG="data:image/webp;base64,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";
 const TOPICS=[
-{id:"vayus",name:"5 types of prana",sk:"Prāṇa vāyu",
+{id:"vayus",name:"5 types of prana",sk:"Prāṇa vāyu",d:"The five winds: directions in which prana moves",
 notes:[
 "Prana is the life force. It moves through the body as five <b>vayus</b> (winds), each with its own area and job.",
 "<b>Prana</b>: chest and head. Inward. Breathing in, taking in.",
@@ -157,7 +158,7 @@ C("This vayu is also linked with growth, effort and self-expression.",mc("Which 
 C("This vayu connects and coordinates the whole system, like a network.",mc("Which vayu moves through the whole body and governs circulation?",["Vyana","Prana","Samana","Udana"]))
 ]},
 
-{id:"viveka",name:"Viveka",sk:"Viveka",
+{id:"viveka",name:"Viveka",sk:"Viveka",d:"Discernment: telling the real from the unreal",
 notes:[
 "<b>Viveka</b> means discernment or discrimination.",
 "It is the ability to tell the real from the unreal, and what lasts from what passes.",
@@ -170,7 +171,7 @@ C("Samkhya-yoga describes reality as two principles, and says suffering comes fr
 C("A key quality in yoga philosophy, said to be the cure for ignorance (avidya).",mc("Which best describes viveka?",["Telling the lasting Self apart from what changes", "Steady practice over a long time", "Contentment with what you already have", "Withdrawing the senses from the world"]))
 ]},
 
-{id:"abhyasa",name:"Abhyasa",sk:"Abhyāsa",
+{id:"abhyasa",name:"Abhyasa",sk:"Abhyāsa",d:"Practice: steady effort over a long time",
 notes:[
 "<b>Abhyasa</b> means practice: steady, repeated effort.",
 "It works best when done for a long time, without breaks, and with care and dedication.",
@@ -183,7 +184,7 @@ C("One of a pair of methods for stilling the mind, like the two wings of a bird.
 C("Patanjali says the mind is stilled by two things together.",nm("Name the two methods Patanjali gives for stilling the mind.",[["Abhyasa (practice)",["abhyasa","practi"]],["Vairagya (non-attachment)",["vairagya","non-attach","nonattach","non attach","detach","letting go","let go","dispassion"]]],"Abhyasa (practice) and vairagya (non-attachment).",2))
 ]},
 
-{id:"samskara",name:"Samskara",sk:"Saṁskāra",
+{id:"samskara",name:"Samskara",sk:"Saṁskāra",d:"An impression left in the mind by past experience",
 notes:[
 "A <b>samskara</b> is an impression left in the mind by our actions, thoughts and experiences.",
 "Repeated, they become habits and patterns, like grooves worn into a path.",
@@ -195,7 +196,7 @@ C("Samskaras can be helpful or unhelpful, and they are not fixed.",mc("How does 
 C("A key idea in yoga psychology, from “sam” (together) and “kara” (making).",mc("Which is the best example of a samskara at work?",["Reaching for your phone whenever you feel bored, without thinking", "Holding a pose for five breaths", "Reading a yoga text for the first time", "Breathing through the left nostril"]))
 ]},
 
-{id:"dukkha",name:"Dukkha",sk:"Duḥkha",
+{id:"dukkha",name:"Dukkha",sk:"Duḥkha",d:"Suffering or dissatisfaction",
 notes:[
 "<b>Dukkha</b> means suffering, pain or dissatisfaction.",
 "The image behind the word is a wheel that doesn't fit its axle well, so the ride is bumpy.",
@@ -208,7 +209,7 @@ C("The word is built from “du” (bad) and “kha” (space or hole).",mc("The
 C("A key word in the Yoga Sutras and Buddhism, often met when asking why we practise.",mc("Dukkha and its opposite are…",["Suffering, and sukha (ease)", "Ease, and sukha (suffering)", "Suffering, and sattva (balance)", "Pain, and samskara (impression)"]))
 ]},
 
-{id:"samyama",name:"Samyama",sk:"Saṁyama",
+{id:"samyama",name:"Samyama",sk:"Saṁyama",d:"Concentration, meditation and absorption as one",
 notes:[
 "<b>Samyama</b> is the last three limbs practised together on one object:",
 "<b>Dharana</b> (concentration) → <b>Dhyana</b> (meditation) → <b>Samadhi</b> (absorption)."],
@@ -218,7 +219,7 @@ C("The last three limbs are practised together, each deepening the one before.",
 C("Taught in Book 3 of the Yoga Sutras; the name means “holding together”.",mc("Samyama happens when…",["Concentration, meditation and absorption are held on one object", "All eight limbs are practised in one session", "The three bandhas are held together", "Ida and pingala are in balance"]))
 ]},
 
-{id:"gunas",name:"Gunas",sk:"Guṇa",
+{id:"gunas",name:"Gunas",sk:"Guṇa",d:"The three qualities of nature: sattva, rajas, tamas",
 notes:[
 "The three <b>gunas</b> are qualities found in everything in nature, including our body and mind.",
 "<b>Sattva</b>: balance, clarity, harmony, light.",
@@ -233,7 +234,7 @@ C("Our mood shifts between the three gunas through the day.",mc("Feeling sluggis
 C("Practice, diet and lifestyle can all tip the balance of the three gunas.",mc("Which guna does yoga practice aim to increase?",["Sattva","Rajas","Tamas"]))
 ]},
 
-{id:"bandhas",name:"Bandhas",sk:"Bandha",
+{id:"bandhas",name:"Bandhas",sk:"Bandha",d:"Energy locks that hold and direct prana",
 notes:[
 "<b>Bandha</b> means lock or seal. Bandhas are used to hold and direct energy (prana).",
 "<b>Mula bandha</b>: root lock, lifting the pelvic floor.",
@@ -248,7 +249,7 @@ C("“Jala” means net; this bandha is often used during breath retention.",mc(
 C("Bandhas are used to hold and direct prana, especially in pranayama.",pick("Select the three main bandhas.",["Mula bandha", "Uddiyana bandha", "Jalandhara bandha"],["Anahata bandha", "Kapala bandha", "Nadi bandha"]))
 ]},
 
-{id:"upanishads",name:"Upanishads",sk:"Upaniṣad",
+{id:"upanishads",name:"Upanishads",sk:"Upaniṣad",d:"Ancient texts on the Self (atman) and brahman",
 notes:[
 "The <b>Upanishads</b> are ancient Indian philosophical texts.",
 "The name means “sitting down near”: a student sitting close to a teacher.",
@@ -262,7 +263,7 @@ C("They explore the nature of the self and of the universe.",mc("The main teachi
 C("Ancient texts from India, studied for thousands of years, and the source of the koshas.",mc("Which statement about the Upanishads is true?",["They are the final part of the Vedas and teach that Atman is Brahman", "They were written by Patanjali and set out the eight limbs", "They are a hatha yoga manual describing the bandhas", "They are a modern commentary on the Bhagavad Gita"]))
 ]},
 
-{id:"koshas",name:"Koshas",sk:"Kośa",
+{id:"koshas",name:"Koshas",sk:"Kośa",d:"The five sheaths or layers of the self",
 notes:[
 "<b>Kosha</b> means sheath or layer. We have five, from outer to inner:",
 "<b>Annamaya</b>: physical (food) body.",
@@ -278,7 +279,7 @@ C("Different practices reach different layers: asana, breath, meditation and so 
 C("The koshas go from the most physical on the outside to the most subtle at the centre.",mc("Which is the innermost kosha?",["Anandamaya","Annamaya","Manomaya","Pranamaya"]))
 ]},
 
-{id:"kleshas",name:"Kleshas",sk:"Kleśa",
+{id:"kleshas",name:"Kleshas",sk:"Kleśa",d:"The five causes of suffering",
 notes:[
 "<b>Klesha</b> means affliction: the causes of suffering. There are five:",
 "<b>Avidya</b>: ignorance (the root of the others).",
@@ -297,7 +298,7 @@ C("The opposite pull to raga.",mc("A student always skips backbends because they
 C("The most basic instinct, felt even by the wise.",mc("Abhinivesha is…",["Fear of death, clinging to life","Attachment to pleasure","Ignorance of the true Self","Pride"]))
 ]},
 
-{id:"purusha",name:"Purusha",sk:"Puruṣa",
+{id:"purusha",name:"Purusha",sk:"Puruṣa",d:"Pure consciousness, the unchanging witness",
 notes:[
 "<b>Purusha</b> is pure consciousness: the true Self, the unchanging witness or “seer”.",
 "It is the opposite partner of Prakriti (nature, everything that changes).",
@@ -309,7 +310,7 @@ C("Purusha is contrasted with Prakriti, the world of nature and matter.",mc("Whi
 C("One of the two principles of Samkhya philosophy, the partner of Prakriti.",mc("Which describes Purusha?",["Unchanging pure consciousness, the witness", "The changing world of nature and matter", "The breath moving through the body", "The quality of balance and clarity"]))
 ]},
 
-{id:"prakriti",name:"Prakriti",sk:"Prakṛti",
+{id:"prakriti",name:"Prakriti",sk:"Prakṛti",d:"Nature and matter: everything that changes",
 notes:[
 "<b>Prakriti</b> is nature or matter: everything that changes and can be seen or known.",
 "It includes the body, the senses and even the mind.",
@@ -323,7 +324,7 @@ C("Samkhya sorts everything into one of these two categories.",match("Purusha or
 C("The two principles of Samkhya philosophy, which underpins the Yoga Sutras.",mc("Which pair is correct?",["Purusha: the seer, unchanging. Prakriti: the seen, changing", "Purusha: the seen, changing. Prakriti: the seer, unchanging", "Both are made of the three gunas", "Both are forms of prana"]))
 ]},
 
-{id:"yamas",name:"Yamas",sk:"Yama",
+{id:"yamas",name:"Yamas",sk:"Yama",d:"Ethical restraints: how we treat others",
 notes:[
 "The <b>yamas</b> are the first limb: ethical restraints, how we treat others and the world.",
 "<b>Ahimsa</b>: non-violence.",
@@ -342,7 +343,7 @@ C("Think about which yama is about not causing harm, including to yourself.",mc(
 C("This yama is about honesty, including with yourself.",mc("A student pretends a pose feels fine when it doesn't. Which yama does this go against?",["Satya","Ahimsa","Aparigraha","Asteya"]))
 ]},
 
-{id:"niyamas",name:"Niyamas",sk:"Niyama",
+{id:"niyamas",name:"Niyamas",sk:"Niyama",d:"Personal observances: how we treat ourselves",
 notes:[
 "The <b>niyamas</b> are the second limb: personal observances, how we treat ourselves.",
 "<b>Saucha</b>: cleanliness, purity.",
@@ -361,7 +362,7 @@ C("Turning up even when it's hard builds a kind of inner fire.",mc("A student pr
 C("Being happy with where you are today.",mc("A student accepts that their balance is wobbly today without getting upset. Which niyama is this?",["Santosha","Tapas","Ishvara pranidhana","Saucha"]))
 ]},
 
-{id:"limbs",name:"8 limbs",sk:"Aṣṭāṅga",
+{id:"limbs",name:"8 limbs",sk:"Aṣṭāṅga",d:"Patanjali's eightfold path (ashtanga)",
 notes:[
 "Patanjali's eight limbs of yoga (<i>ashtanga</i>), in order:",
 "<b>Yama</b> ethical restraints · <b>Niyama</b> personal observances · <b>Asana</b> posture · <b>Pranayama</b> breath control · <b>Pratyahara</b> withdrawal of the senses · <b>Dharana</b> concentration · <b>Dhyana</b> meditation · <b>Samadhi</b> absorption / bliss."],
@@ -377,7 +378,7 @@ C("The last three limbs are often practised as one continuous process.",mc("Dhar
 C("The limbs are numbered from one to eight.",mc("Which limb is number five?",["Pratyahara","Pranayama","Dharana","Asana"]))
 ]},
 
-{id:"nadis",name:"Nadis",sk:"Nāḍī",
+{id:"nadis",name:"Nadis",sk:"Nāḍī",d:"Channels through which prana flows",
 notes:[
 "<b>Nadis</b> are energy channels that carry prana around the body. Traditionally there are 72,000.",
 "The three main nadis:",
@@ -392,7 +393,7 @@ C("Kundalini energy is said to rise through this nadi.",mc("Which nadi runs up t
 C("Nadi shodhana, alternate nostril breathing, is designed to balance them.",pick("Select the three main nadis.",["Ida", "Pingala", "Sushumna"],["Prana", "Apana", "Kundalini"]))
 ]},
 
-{id:"chakras",name:"Chakras (7)",sk:"Cakra",img:CHAKRA_IMG,imgAlt:"Seated figure showing the seven chakras from Muladhara at the base of the spine to Sahasrara at the crown",
+{id:"chakras",name:"Chakras (7)",sk:"Cakra",img:CHAKRA_IMG,imgAlt:"Seated figure showing the seven chakras from Muladhara at the base of the spine to Sahasrara at the crown",d:"Energy centres along the spine",
 notes:[
 "<b>Chakra</b> means wheel. Chakras are energy centres along the spine. The seven chakras, from the base up:",
 "<b>Muladhara</b>: root, base of the spine. Grounding, safety.",
@@ -414,7 +415,7 @@ C("Its name means “thousand-petalled”; it is the highest of the seven.",mc("
 C("It sits above the six main chakras.",mc("The seventh chakra is…",["Sahasrara, at the crown, the thousand-petal lotus", "Ajna, at the crown, the thousand-petal lotus", "Sahasrara, between the eyebrows, the two-petal lotus", "Vishuddha, at the throat, the thousand-petal lotus"]))
 ]},
 
-{id:"sutras",name:"Yoga Sutras",sk:"Yoga Sūtra",
+{id:"sutras",name:"Yoga Sutras",sk:"Yoga Sūtra",d:"Patanjali's 196 threads of yoga teaching",
 notes:[
 "The <b>Yoga Sutras</b> were compiled by <b>Patanjali</b>, about 200 to 400 CE.",
 "196 short sayings in four books (padas). <i>Sutra</i> means thread.",
@@ -437,7 +438,7 @@ C("Patanjali's definition of yoga.",order("Build sutra 1.2 (“Yoga is the still
 C("Patanjali's instruction on asana.",order("Build sutra 2.46 (“Posture should be steady and comfortable”) by tapping the words in order.",["Sthira", "sukham", "asanam"]))
 ]},
 
-{id:"sk-core",name:"Sanskrit: core words",sk:"Saṁskṛta",
+{id:"sk-core",name:"Sanskrit: core words",sk:"Saṁskṛta",d:"Sanskrit words that build pose names",
 notes:[
 "These words are the building blocks of pose names. Learn them and you can work out what most poses mean.",
 "<b>Ardha</b>: half",
@@ -519,7 +520,7 @@ C("From the Sanskrit glossary in the Yogaposa app.",match("Match each Sanskrit w
 C("From the Sanskrit glossary in the Yogaposa app.",match("Match each Sanskrit word to its meaning",[["Vira", "warrior"], ["Sirsa", "head"], ["Janu", "knee"], ["Vrksa", "tree"], ["Purva", "east / front body"]]))
 ]},
 
-{id:"sk-extra",name:"Sanskrit: practice terms",sk:"Saṁskṛta",
+{id:"sk-extra",name:"Sanskrit: practice terms",sk:"Saṁskṛta",d:"Sanskrit words used in practice and class",
 notes:[
 "Words you will hear in class and teaching, plus a few more that appear in pose names.",
 "<b>Adho</b>: down / downward",
@@ -597,7 +598,7 @@ C("From the Sanskrit glossary in the Yogaposa app.",match("Match each Sanskrit w
 C("From the Sanskrit glossary in the Yogaposa app.",match("Match each Sanskrit word to its meaning",[["OM (Aum)", "primordial sound"], ["Prana", "life-force / vital energy"], ["Guru", "teacher / spiritual preceptor (lit. “heavy, weighty”)"], ["Sangha", "community / spiritual fellowship"], ["Bala", "child"]]))
 ]},
 
-{id:"vinyasa",name:"Vinyasa",sk:"Vinyāsa",
+{id:"vinyasa",name:"Vinyasa",sk:"Vinyāsa",d:"Placing in a special way: linking breath and movement",
 notes:[
 "<b>Vinyasa</b> comes from <i>nyasa</i> (to place) and <i>vi</i> (in a special way): placing with intention, arrangement in a particular order.",
 "In practice it means <b>linking breath with movement</b>: each movement is paired with an inhale or an exhale, as in the sun salutations.",
@@ -615,7 +616,7 @@ C("Write a sentence or two, then check it against the key points.",sa("In your o
 C("These work on the inside rather than on the shape of the pose.",nm("Name the three internal tools at the heart of Vinyasa.",[["Breath (ujjayi)",["breath","ujjayi"]],["Bandha",["bandha","lock"]],["Drishti",["drishti","gaze"]]],"Breath (ujjayi), bandha (energy locks) and drishti (focused gaze).",3))
 ]},
 
-{id:"drishti",name:"Drishti",sk:"Dṛṣṭi",
+{id:"drishti",name:"Drishti",sk:"Dṛṣṭi",d:"Focused gaze: where the eyes rest",
 notes:[
 "<b>Drishti</b> means focused gaze: a point where the eyes rest during a pose.",
 "Why use it: it steadies and focuses the mind, helps <b>balance</b>, keeps the head and neck aligned, and turns attention inward (supporting <b>pratyahara</b>).",
@@ -634,7 +635,7 @@ C("Think about a student with a sore neck.",mc("How should drishti be cued?",["S
 C("Each drishti point has a Sanskrit name; English is fine too.",nm("Name three drishti points.",[["Nasagrai (nose)",["nasagrai","nasagra","nose"]],["Bhrumadhya (between the eyebrows)",["bhrumadhya","brumadhya","eyebrow","third eye","brow"]],["Nabhi (navel)",["nabhi","navel","belly"]],["Hastagrai (hand)",["hastagrai","hasta","hand","finger"]],["Padhayoragrai (toes)",["padhayoragrai","toe","feet","foot"]],["Urdhva (up)",["urdhva","antara","sky","up","thumb","angustha","side","parsva"]]],"Nasagrai (tip of the nose), bhrumadhya (between the eyebrows), nabhi (navel), hastagrai (hand). Others include the toes, thumbs, the side and up to the sky.",3))
 ]},
 
-{id:"accessibility",name:"Accessibility",sk:"Sulabhatā",
+{id:"accessibility",name:"Accessibility",sk:"Sulabhatā",d:"Making practice open to every body",
 notes:[
 "Accessible yoga means every student can take part, whatever their body, age, ability, experience or circumstances.",
 "<b>Always offer options</b>: name a variation alongside the full pose every time, so there is a way in for every body.",
@@ -656,7 +657,7 @@ C("Pregnancy changes what is suitable from pose to pose and breath to breath.",s
 C("Downward dog and plank put weight through the hands.",sc("A student has wrist pain in downward dog and plank. What would you offer?",[["Come onto the forearms (dolphin, forearm plank)",["forearm","dolphin","elbow"]],["Spread the fingers / press through the knuckles",["finger","knuckle","spread","grip"]],["Props: wedge, block, fists",["wedge","block","fist","prop","blanket","rolled"]],["Rest in child's pose / refer if it persists",["rest","child","doctor","physio","refer","persist"]]],"Offer forearm options such as dolphin or forearm plank, show how to spread the fingers and press through the knuckles to take weight out of the wrist, try a wedge or rolled mat under the heels of the hands, and let them rest in child's pose. If the pain keeps coming back, suggest they see a doctor or physiotherapist.",2))
 ]},
 
-{id:"vairagya",name:"Vairagya",sk:"Vairāgya",
+{id:"vairagya",name:"Vairagya",sk:"Vairāgya",d:"Non-attachment: letting go of the outcome",
 notes:[
 "<b>Vairagya</b> means non-attachment, or dispassion.",
 "It is <b>not</b> indifference, detachment from life or suppressing feelings. It means taking part fully while staying free of dependence on a particular outcome.",
@@ -673,7 +674,7 @@ C("Write a sentence or two, then check it against the key points.",sa("Explain h
 C("Use abhyasa and vairagya in your answer.",sc("A student is frustrated because after months of practice they still can't do a pose. What would you say?",[["Keep practising steadily (abhyasa)",["abhyasa","practi","patien","keep going","consisten","time"]],["Let go of the outcome (vairagya)",["vairagya","let go","letting go","attach","outcome","result","goal"]],["Focus on how it feels / the process",["feel","process","journey","breath","enjoy","present"]],["Offer a variation or props",["variation","option","prop","block","strap","modif"]]],"Remind them that progress comes from steady practice over time (abhyasa) and from letting go of needing the result (vairagya). Encourage them to notice how the pose feels rather than how it looks, and offer a variation or props so they can work towards it safely.",2))
 ]},
 
-{id:"history",name:"History of yoga",sk:"Itihāsa",
+{id:"history",name:"History of yoga",sk:"Itihāsa",d:"How yoga grew from the Upanishads to Vinyasa",
 notes:[
 "<b>Vedic and pre-classical</b> (about 1500 to 500 BCE): yoga means yoking or discipline. No postures yet; disciplined attention, breath and ritual.",
 "<b>The Upanishads</b> (about 800 to 300 BCE): from ritual to inner knowledge. Atman, Brahman, meditation and liberation (moksha).",
@@ -695,7 +696,7 @@ C("The Bhagavad Gita describes several ways to practise yoga in daily life.",nm(
 C("Written by Swatmarama in the 15th century.",mc("Which text is the most famous hatha yoga manual?",["The Pradipika (HYP)","The Yoga Sutras","The Gita","The Upanishads"]))
 ]},
 
-{id:"teachers",name:"Key teachers",sk:"Guru",
+{id:"teachers",name:"Key teachers",sk:"Guru",d:"The people who shaped modern yoga",
 notes:[
 "<b>Patanjali</b>: compiled the Yoga Sutras (about 200 to 400 CE), setting out the eight limbs.",
 "<b>Swami Vivekananda</b>: brought yoga philosophy to the West, speaking at the 1893 Parliament of the World's Religions in Chicago.",
@@ -716,7 +717,7 @@ C("Write a sentence or two, then check it against the key points.",sa("Who was K
 C("He taught at the Mysore Palace, and several students became famous teachers.",nm("Name three of Krishnamacharya's well-known students.",[["K. Pattabhi Jois",["jois","pattabhi"]],["B.K.S. Iyengar",["iyengar"]],["Indra Devi",["devi","indra"]],["T.K.V. Desikachar",["desikachar"]]],"K. Pattabhi Jois, B.K.S. Iyengar, Indra Devi and T.K.V. Desikachar (his son).",3))
 ]},
 
-{id:"ujjayi",name:"Ujjayi",sk:"Ujjāyī",
+{id:"ujjayi",name:"Ujjayi",sk:"Ujjāyī",d:"Victorious breath: the ocean sound of Vinyasa",
 notes:[
 "<b>Ujjayi</b>: “victorious breath”, also called ocean breath (<i>ujji</i>, to conquer, + <i>jaya</i>, victory).",
 "How: breathe through the nose with the mouth closed, gently narrowing the back of the throat (the glottis) so the breath makes a soft, audible ocean sound. Long and even.",
@@ -734,7 +735,7 @@ C("Write a sentence or two, then check it against the key points.",sa("Describe 
 C("The breath is the best guide to effort.",sc("A student's ujjayi is loud and strained, and they say they feel light-headed. What would you do?",[["Ease off / soften the breath",["ease","soft","gentl","quiet","relax","less"]],["Rest (child's pose) or sit down",["rest","child","sit","pause","stop"]],["Return to natural breathing",["normal","natural","mouth"]],["Keep an eye on them / check in",["check","watch","monitor","ok"]]],"Ask them to soften the breath and let the sound become quieter, or return to natural breathing. Invite them to rest in child's pose or sit until the light-headedness passes, and check in with them before they carry on.",2))
 ]},
 
-{id:"breathing",name:"Other breathing techniques",sk:"Prāṇāyāma",
+{id:"breathing",name:"Other breathing techniques",sk:"Prāṇāyāma",d:"Pranayama: techniques for controlling the breath",
 notes:[
 "<b>Nadi shodhana</b> (alternate nostril breathing): balancing and calming; good at the start or end of class.",
 "<b>Kapalabhati</b> (skull-shining breath): short, sharp exhales from the lower belly, passive inhales. Energising and cleansing. Avoid in pregnancy, high blood pressure, heart conditions, hernia and after abdominal surgery.",
@@ -756,7 +757,7 @@ C("Some breaths are energising, some calming, and some aren't for everyone.",sc(
 C("Think about which breaths settle the nervous system.",sc("A student says they feel anxious at the start of class. Which breath could you offer, and why?",[["Names a calming technique",["bhramari","nadi","alternate","dirgha","three","sama","equal","box","humming"]],["Lengthen the exhale / slow the breath",["exhale","slow","long"]],["Explain it calms the nervous system / mind",["calm","settl","relax","nervous","soothe","anxi"]]],"Offer a calming breath such as bhramari, nadi shodhana or three-part breath, with a long, slow exhale. Slowing the breath and lengthening the exhale calms the nervous system and settles the mind.",2))
 ]},
 
-{id:"breathmove",name:"Breath, movement & music",sk:"Prāṇa · Gati",
+{id:"breathmove",name:"Breath, movement & music",sk:"Prāṇa · Gati",d:"Matching each movement to the breath, and music in class",
 notes:[
 "<b>Inhale</b> with movements that lift, open, lengthen or extend: arms rising, backbends, lifting the chest, lengthening the spine.",
 "<b>Exhale</b> with movements that fold, twist, lower or release: forward folds, twists, lowering to the floor.",
@@ -779,7 +780,7 @@ C("Write a sentence or two, then check it against the key points.",sa("How do yo
 C("In a flow, the breath sets the pace.",sc("Students are rushing through the sun salutations and holding their breath. What would you do?",[["Slow the pace to the breath",["slow","pace","tempo"]],["Cue the breath first (one breath, one movement)",["cue","one breath","inhale","exhale","count"]],["Remind them of ujjayi / steady breath",["ujjayi","steady","even","sound"]],["Offer a simpler option or rest",["option","rest","simpl","knees","child","skip"]]],"Slow the pace down and cue the breath first, one breath for each movement (inhale, lift; exhale, fold). Remind them to keep a steady ujjayi breath, and offer simpler options, such as knees down in chaturanga, or a rest if they can't keep the breath smooth.",2))
 ]},
 
-{id:"structure",name:"Class structure",sk:"Krama",
+{id:"structure",name:"Class structure",sk:"Krama",d:"How a class is shaped from arrival to rest",
 notes:[
 "A well-shaped class has a clear arc: arrive, warm up, build, cool down, rest. Some classes build to a peak pose, but many don't.",
 "<b>Arrival and centring</b>: welcome, ask about injuries and consent for hands-on assists, settle the breath, maybe set an intention (sankalpa).",
@@ -811,7 +812,7 @@ C("Peak classes are one approach, not every class. Use the warm up, build, peak 
 C("Mixed-level classes need more than one way into each pose.",sc("Your class has a complete beginner alongside experienced students. How would you sequence and teach it?",[["Offer options / levels for each pose",["option","variation","level","modif","choice"]],["Build gradually from simple foundations",["gradual","simple","foundation","build","basic","slow"]],["Use props",["prop","block","strap"]],["Watch and check in with the beginner",["check","watch","observe","demonstr","explain"]]],"Build the sequence gradually from simple foundations, and offer options for every pose so the beginner has an easier version while others can go further. Use props, demonstrate clearly, and keep an eye on the beginner, checking in with them quietly.",2))
 ]},
 
-{id:"cues",name:"Teaching cues",sk:"Saṅketa",
+{id:"cues",name:"Teaching cues",sk:"Saṅketa",d:"Instructions that guide students into poses",
 notes:[
 "Three kinds of cue: <b>verbal</b> (what you say), <b>visual</b> (demonstration) and <b>tactile</b> (hands-on, only with consent).",
 "Cueing order taught in the course: <b>breath → instruction → pose name → cue</b>. Breath first, refinement last.",
@@ -834,7 +835,7 @@ C("Teachers communicate in three ways.",nm("Name the three types of teaching cue
 C("If one kind of cue isn't landing, try another.",sc("A student isn't following your verbal cue for Warrior II and looks confused. What would you do?",[["Demonstrate (visual cue)",["demonstr","show","visual"]],["Rephrase more simply / action first",["rephrase","simpl","different word","clear","action","shorter"]],["Offer help one-to-one / check in",["check","one-to-one","quiet","approach","individual","ask"]],["Hands-on only with consent",["consent","permission","touch","hands"]]],"Demonstrate the pose so they have a visual cue, and rephrase the instruction more simply, action first. If they still need help, go over quietly and check in, and only use a hands-on cue if they have given consent.",2))
 ]},
 
-{id:"consent",name:"Consent & adjustments",sk:"Anumati",
+{id:"consent",name:"Consent & adjustments",sk:"Anumati",d:"Permission for hands-on assists, and how to give them",
 notes:[
 "<b>Never adjust without asking.</b> Consent for hands-on assists should be asked at the start of class, along with any injuries to be flagged.",
 "Make it easy to say no: consent cards or chips, or a quiet “may I?” before an assist. A no needs no explanation.",
@@ -854,7 +855,7 @@ C("A reaction can tell you more than words.",sc("A student flinches when you app
 C("A yes earlier in class doesn't last for ever.",sc("A student said yes to assists at the start of class but has now turned over their consent card. What do you do?",[["No hands-on assists",["no hands","no more","any more hands","hands-on","no touch","don't touch","do not touch","not assist","no assist","stop"]],["Use verbal or visual cues",["verbal","visual","demonstr","cue"]],["Respect it without asking why",["respect","without asking","no explanation","don't ask","their choice","any time","anytime"]]],"Don't give them any more hands-on assists. Use verbal and visual cues instead, and respect the change without asking why, because consent can be withdrawn at any time.",2))
 ]},
 
-{id:"inclusion",name:"Inclusion & boundaries",sk:"Maryādā",
+{id:"inclusion",name:"Inclusion & boundaries",sk:"Maryādā",d:"Welcoming everyone, and the limits of the teacher's role",
 notes:[
 "<b>Inclusion</b>: make everyone feel welcome, whatever their body, age, ability, gender, culture, background or experience.",
 "Use inclusive language, for example “everyone” or “folks” rather than “ladies” or “guys”, and don't assume what bodies can do.",
@@ -943,7 +944,7 @@ function home(){
     <div class="grid" style="margin-top:10px">${s.ids.map(topicById).filter(Boolean).map(t=>`
       <button class="topic" data-id="${t.id}">
         <span class="n">${esc(t.name)}</span>
-        <span class="s">${t.sk}</span>
+        <span class="def">${esc(t.d||"")}</span>
         <span class="meta"><span>${t.qs.length} questions</span>${b[t.id]!=null?`<span class="chip ${b[t.id]>=80?"":"gold"}">Best ${b[t.id]}%</span>`:""}</span>
       </button>`).join("")}
     </div></section>`).join("")}
