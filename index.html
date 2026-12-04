@@ -1091,8 +1091,11 @@ function renderSA(q){
   <div class="row" style="margin-top:12px"><button class="btn primary" id="check" disabled>Check my answer</button></div>`;
   const ta=$("#ans");ta.oninput=()=>{$("#check").disabled=ta.value.trim().length<3};ta.focus();
   $("#check").onclick=()=>{
-    const txt=" "+ta.value.toLowerCase().replace(/[’']/g,"")+" ";
-    const hit=q.p.map(([,kw])=>kw.some(k=>new RegExp("(^|[^a-z])"+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(txt)));
+    const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'.]/g,"").replace(/[-_/]/g," ")
+      .replace(/ṣ|ś/g,"s").replace(/sh/g,"s").replace(/ch/g,"c").replace(/aa/g,"a").replace(/ii|ee/g,"i").replace(/uu|oo/g,"u")
+      .replace(/w/g,"v").replace(/ri/g,"r").replace(/gy/g,"jn").replace(/ms/g,"ns").replace(/\s+/g," ").replace(/([a-z]{4,})a(?![a-z])/g,"$1");
+    const txt=" "+fold(ta.value)+" ",flat=txt.replace(/ /g,"");
+    const hit=q.p.map(([,kw])=>kw.some(k=>{const f=fold(k);return new RegExp("(^|[^a-z])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(txt)||(f.replace(/ /g,"").length>=5&&flat.includes(f.replace(/ /g,"")))}));
     const n=hit.filter(Boolean).length,ok=n>=q.need;
     ta.disabled=true;$("#check").parentElement.remove();
     finish(ok,`<strong>${q.t==="nm"?(ok?`Correct: you named ${n}.`:`You named ${n} of the ${q.need} needed.`):ok?`Good answer: ${n} of ${q.p.length} key points.`:`${n} of ${q.p.length} key points. Have another look at the model answer.`}</strong>
